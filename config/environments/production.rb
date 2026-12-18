@@ -84,9 +84,12 @@ Rails.application.configure do
   # config.action_mailer.raise_delivery_errors = false
 
   # Set host to be used by links generated in mailer templates.
-  app_host = ENV.fetch("APP_HOST", "example.com")
-  config.action_mailer.default_url_options = { host: app_host, protocol: "https" }
-  config.action_controller.default_url_options = { host: app_host, protocol: "https" }
+  # APP_HOST が未設定の場合、action_controller 側には host を設定しない。
+  # 設定すると *_url ヘルパーがリクエストのホストより優先して使うため、
+  # ダミー値（example.com）が SNS シェア URL や canonical に混入してしまう。
+  app_host = ENV["APP_HOST"].presence
+  config.action_mailer.default_url_options = { host: app_host || "example.com", protocol: "https" }
+  config.action_controller.default_url_options = { host: app_host, protocol: "https" } if app_host
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
   # config.action_mailer.smtp_settings = {

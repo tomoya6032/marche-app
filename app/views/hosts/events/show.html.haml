@@ -5,11 +5,13 @@
 - content_for :description do
   = truncate(@event.description, length: 150, omission: "...") # 説明文を150文字で切り詰め
 
+- public_event_url = absolute_url(event_path(@event))
+
 - content_for :canonical_url do
-  = event_url(@event)
+  = public_event_url
 
 - content_for :og_url do
-  = event_url(@event)
+  = public_event_url
 
 - content_for :og_type do
   = "article"

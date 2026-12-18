@@ -4,10 +4,11 @@
 - content_for :description do
   = truncate(@event.description, length: 100, omission: "...") # 説明文を100文字で切り詰め
 
-- content_for :canonical_url do
-  = event_url(@event)
+-# default_url_options の host（未設定時 example.com）に依存しないよう、実リクエストのホストから組み立てる
+- public_event_url = absolute_url(event_path(@event))
 
-- public_event_url = event_url(@event)
+- content_for :canonical_url do
+  = public_event_url
 
 - content_for :og_url do
   = public_event_url
