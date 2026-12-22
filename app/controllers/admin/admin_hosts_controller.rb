@@ -8,9 +8,8 @@ module Admin
     end
 
     def show
-      @host = Host.find(params[:id])
-      @admin_comments = @host.comments.where(commenter_type: 'Administrator').order(created_at: :desc)
-      
+      # @host は before_action :set_host で id / slug の両方から解決済み
+      @admin_comments = @host.comments.where(admin_id: current_administrator.id).order(created_at: :desc)
     end
   
 

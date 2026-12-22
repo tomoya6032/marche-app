@@ -153,7 +153,20 @@
 
         .price-display {
           margin-bottom: 10px;
+          display: flex;
+          align-items: baseline;
+          justify-content: center;
+          gap: 4px;
 
+          // 通常料金（キャンペーン停止中の表示）
+          .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            line-height: 1.2;
+          }
+
+          // キャンペーン中の元料金（取り消し線）。再開時は view 側で .price → .original-price に戻す
           .original-price {
             font-size: 2rem;
             font-weight: bold;

@@ -18,12 +18,22 @@ Rails.application.routes.draw do
   devise_for :hosts, path: "auth", controllers: {
     registrations: "hosts/registrations"
   } # Devise for hosts (generates paths like /auth/sign_in)
-  devise_for :sellers
+  devise_for :sellers, controllers: {
+    registrations: "sellers/registrations"
+  }
   devise_for :administrator, path: "administrator", controllers: {
     sessions: "admin/sessions",
     registrations: "admin/registrations"
   }
   devise_for :users
+
+  # ==============================
+  # 仮登録（メールアドレス入力 → 本登録用URLをメール送信）
+  # 本登録フォーム（/sellers/sign_up, /auth/sign_up）はメール内のトークン付きURLからのみ開ける
+  # ==============================
+  resources :pre_registrations, only: [:new, :create] do
+    get :sent, on: :collection
+  end
 
   # --- ★★★ ここからが修正箇所です！ ★★★ ---
 

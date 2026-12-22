@@ -1,0 +1,27 @@
+- content_for :title do
+  = "登録用URLを送信しました | つながるマルシェ"
+
+= render 'header/header'
+
+.sign-up-page
+  .sign-up-container
+    .sign-up-header
+      %h2.sign-up-title メールをご確認ください
+      %p.sign-up-subtitle
+        ご入力いただいたメールアドレス宛に登録用URLをお送りしました。
+        %br
+        メール本文のURLから本登録フォームへお進みください。
+
+    .sign-up-form-wrapper
+      %p.form-text
+        ※ URLの有効期限は発行から24時間です。
+        %br
+        ※ メールが届かない場合は、迷惑メールフォルダをご確認のうえ、メールアドレスの登録からやり直してください。
+
+    .sign-up-footer
+      .other-links
+        = link_to new_pre_registration_path(account_type: @account_type), class: 'btn btn-secondary' do
+          %span.link_inner
+            %h3 メールアドレスの登録をやり直す
+
+= render 'footer/footer'

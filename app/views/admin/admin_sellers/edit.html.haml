@@ -7,7 +7,7 @@
     %tbody
       %tr
         %th 名前
-        %td= @seller.display_name if @seller.respond_to?(:display_name)
+        %td= public_profile_link(@seller)
 
       %tr
         %th メール

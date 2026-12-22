@@ -94,8 +94,9 @@ group :development, :test do
   gem 'rails-i18n'
 
   gem "dotenv-rails" # 環境変数を管理するためのgem
-  
-  
+
+  # 開発環境で送信メールをブラウザで確認する（SMTP 不要）
+  gem "letter_opener"
 end
 
 group :development do

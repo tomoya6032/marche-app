@@ -40,6 +40,11 @@ Rails.application.configure do
   # Don't care if the mailer can't send.
   config.action_mailer.raise_delivery_errors = false
 
+  # 送信メールは SMTP ではなく letter_opener でブラウザに表示する。
+  # 本文（登録用URLなど）は log/development.log にも出力される。
+  config.action_mailer.delivery_method = :letter_opener
+  config.action_mailer.perform_deliveries = true
+
   # Make template changes take effect immediately.
   config.action_mailer.perform_caching = false
 

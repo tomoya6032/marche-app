@@ -83,4 +83,78 @@
     }
   }
 
+  // 全イベント一覧: 見出し横の並び替えUI
+  .admin-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 8px;
+
+    .admin-section-title {
+      margin: 0;
+    }
+  }
+
+  // 全イベント一覧: サマリー（件数・総閲覧数）
+  .admin-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: 0 0 14px;
+
+    .admin-stat {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 8px 14px;
+      background-color: #f5f7fa;
+      border: 1px solid #e3e7ed;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .admin-stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: #007bff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .admin-stat-unit {
+      font-size: 12px;
+      color: #777;
+    }
+  }
+
+  .event-sort-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .event-sort-label {
+      font-size: 14px;
+      color: #555;
+      white-space: nowrap;
+    }
+
+    .event-sort-select {
+      padding: 6px 28px 6px 10px;
+      font-size: 14px;
+      color: #333;
+      background-color: #fff;
+      border: 1px solid #ced4da;
+      border-radius: 4px;
+      cursor: pointer;
+
+      &:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+      }
+    }
+  }
+
 

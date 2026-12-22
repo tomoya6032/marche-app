@@ -167,3 +167,41 @@
   margin: 10px;
 }
 
+
+// 管理画面: セラー／ホスト名 → 公開プロフィールページへのリンク（別タブ）
+.public-profile-link {
+  color: #007bff;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus {
+    color: #0056b3;
+    text-decoration: underline;
+  }
+
+  .public-profile-icon {
+    font-size: 0.75em;
+    margin-left: 2px;
+    opacity: 0.7;
+  }
+}
+
+// 公開リンクの横に添える管理詳細ページへの補助リンク
+.admin-detail-link {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 11px;
+  color: #6c757d;
+  border: 1px solid #ced4da;
+  border-radius: 3px;
+  text-decoration: none;
+  vertical-align: middle;
+
+  &:hover {
+    color: #fff;
+    background-color: #6c757d;
+  }
+}

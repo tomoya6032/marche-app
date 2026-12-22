@@ -82,7 +82,7 @@
       - if @recent_sellers.present?
         - @recent_sellers.each do |seller|
           %tr
-            %td= seller.display_name
+            %td= public_profile_link(seller)
             %td= seller.email
             %td= seller.created_at.strftime('%Y/%m/%d') if seller.created_at
             %td= (seller.created_at + 21.days).strftime('%Y/%m/%d') if seller.created_at
@@ -126,7 +126,7 @@
       - if @recent_hosts.present?
         - @recent_hosts.each do |host|
           %tr
-            %td= host.display_name
+            %td= public_profile_link(host)
             %td= host.email
             %td= host.created_at.strftime('%Y/%m/%d') if host.created_at
             %td= (host.created_at + 21.days).strftime('%Y/%m/%d') if host.created_at
@@ -159,8 +159,28 @@
 
 %section.admin-section
   -# ここを「全イベント一覧」に修正
-  %h2.admin-section-title 全イベント一覧
-  %p.admin-section-summary 合計イベント数: #{@total_events}
+  .admin-section-header
+    %h2.admin-section-title 全イベント一覧
+    -# 並び替え: GET で event_sort を送信。他セクションのページ番号は維持し、イベントのページは1に戻す
+    = form_with url: admin_users_path, method: :get, local: true, html: { class: "event-sort-form" } do |f|
+      - request.query_parameters.except("event_sort", "event_page").each do |key, value|
+        = hidden_field_tag key, value, id: nil
+      = f.label :event_sort, "並び替え:", class: "event-sort-label"
+      = f.select :event_sort, options_for_select(event_sort_options, @event_sort), {}, class: "event-sort-select", onchange: "this.form.requestSubmit()"
+      %noscript
+        = f.submit "並び替え", class: "admin-button btn-secondary"
+  .admin-section-summary.admin-stats
+    %span.admin-stat
+      %span.admin-stat-label 合計イベント数
+      %span.admin-stat-value= number_with_delimiter(@total_events)
+    %span.admin-stat
+      %span.admin-stat-label 総閲覧数
+      %span.admin-stat-value= number_with_delimiter(@total_views_count)
+      %span.admin-stat-unit PV
+    %span.admin-stat
+      %span.admin-stat-label 今週の閲覧数
+      %span.admin-stat-value= number_with_delimiter(@total_views_this_week)
+      %span.admin-stat-unit PV
   %h3.admin-section-subtitle 注目イベント設定
   -# フォームのURLとメソッドを修正
   = form_with url: update_event_features_admin_events_path, method: :patch, local: true do |form|
@@ -189,9 +209,11 @@
               %td= event.venue || "未設定"
               %td
                 - if event.seller.present?
-                  = link_to event.seller.display_name, admin_seller_path(event.seller)
+                  = public_profile_link(event.seller)
+                  = link_to "管理", admin_seller_path(event.seller), class: "admin-detail-link"
                 - elsif event.host.present?
-                  = link_to event.host.display_name, admin_host_path(event.host)
+                  = public_profile_link(event.host)
+                  = link_to "管理", admin_host_path(event.host), class: "admin-detail-link"
                 - else
                   未設定
               %td
@@ -203,10 +225,10 @@
                   未設定
         - else
           %tr
-            %td{ colspan: 6 } イベントはありません。
+            %td{ colspan: 7 } イベントはありません。
     .actions
       = form.submit "注目イベントを更新", class: "admin-button"
 
   -# ★★★ イベント一覧のページネーションをここに配置し、@all_events に変更 ★★★
 %nav.pagination
-  = paginate @all_events, param_name: :event_page
+  = paginate @all_events, param_name: :event_page, params: { event_sort: @event_sort }

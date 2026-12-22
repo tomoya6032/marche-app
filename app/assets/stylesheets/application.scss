@@ -1331,7 +1331,8 @@ nav ul li a {
 
 
 .prefecture-search {
-  width: min(980px, 92%);
+  box-sizing: border-box;
+  width: min(980px, 100%);
   margin: 28px auto 0;
   padding: 24px 20px 18px;
   border-radius: 18px;
@@ -1347,35 +1348,40 @@ nav ul li a {
 }
 
 .prefecture-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
   gap: 10px;
-  justify-content: center;
 }
 
 .prefecture-chip {
-  display: inline-flex;
+  box-sizing: border-box;
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  min-width: 110px;
+  gap: 6px;
+  min-width: 0;
   padding: 10px 12px;
   border-radius: 999px;
   background-color: #f4f4f4;
   border: 1px solid #dfe4ea;
   color: #2c2c2c;
   text-decoration: none;
+  white-space: nowrap;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 
   .prefecture-label {
     font-size: 0.92rem;
     font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .prefecture-count {
-    margin-left: 8px;
+    flex-shrink: 0;
     padding: 4px 7px;
     border-radius: 999px;
     font-size: 0.72rem;
+    line-height: 1.2;
     background-color: rgba(0, 0, 0, 0.04);
     color: #666;
   }
@@ -1407,6 +1413,38 @@ nav ul li a {
   &:hover:not(.disabled) {
     transform: translateY(-1px);
     box-shadow: 0 4px 14px rgba(18, 52, 86, 0.12);
+  }
+}
+
+// スマホ幅: チップを小さくして 2〜3 列で収める
+@media (max-width: 600px) {
+  .prefecture-search {
+    margin-top: 20px;
+    padding: 18px 12px 14px;
+
+    h3 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+  }
+
+  .prefecture-grid {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 8px;
+  }
+
+  .prefecture-chip {
+    padding: 8px 8px 8px 10px;
+    gap: 4px;
+
+    .prefecture-label {
+      font-size: 0.8rem;
+    }
+
+    .prefecture-count {
+      padding: 3px 5px;
+      font-size: 0.65rem;
+    }
   }
 }
 

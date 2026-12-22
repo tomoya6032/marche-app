@@ -18,7 +18,9 @@
           %span.label エックス
     %section.hero-section
       %h1.page-title 利用料金について
-      %p.subtitle イベントを探している人は無料で使えます。出店を掲載したい人も現在無料で掲載可能です！！
+      -# TODO: 期間限定キャンペーン再開時にコメント解除（下の文言と差し替え）
+      -# %p.subtitle イベントを探している人は無料で使えます。出店を掲載したい人も現在無料で掲載可能です！！
+      %p.subtitle イベントを探している人は無料で使えます。出店を掲載したい方は、ご利用スタイルに合わせてプランをお選びください。
     
     .pricing-container
       .access-info
@@ -45,10 +47,11 @@
             .plan-header
               %h3 個人会員
               .price-display
-                %span.original-price ¥480
+                %span.price ¥480
                 %span.period /月（税込）
-              .special-offer
-                %span.free-badge 期間限定無料！
+              -# TODO: 期間限定キャンペーン再開時にコメント解除（.price を .original-price に戻すと取り消し線表示）
+              -# .special-offer
+              -#   %span.free-badge 期間限定無料！
             .plan-features
               %ul
                 %li 月2回まで イベント掲載
@@ -68,10 +71,11 @@
               %span.recommended-badge おすすめ
               %h3 ショップ会員
               .price-display
-                %span.original-price ¥880
+                %span.price ¥880
                 %span.period /月（税込）
-              .special-offer
-                %span.free-badge 期間限定無料！
+              -# TODO: 期間限定キャンペーン再開時にコメント解除（.price を .original-price に戻すと取り消し線表示）
+              -# .special-offer
+              -#   %span.free-badge 期間限定無料！
             .plan-features
               %ul
                 %li 制限なし イベント掲載
@@ -117,38 +121,53 @@
             %li 業界標準のセキュリティ対策を実施
             %li 個人情報の安全な管理を徹底
 
-      .special-offer-section
-        %h2.section-title
-          %i.icon.fas.fa-gift
-          期間限定特別キャンペーン
-        .campaign-card
-          %h3 今登録で永年無料！
-          %p 現在、サービス開始記念として、今登録していただいた方は
-          %strong 永年無料
-          %p でご利用いただけます。
-          .campaign-features
-            %ul
-              %li 月額料金が永続的に無料
-              %li すべての機能を制限なく利用
-              %li 追加料金は一切発生しません
-          .campaign-note
-            %p.small ※ このキャンペーンは予告なく終了する場合があります
+      -# TODO: 期間限定キャンペーン再開時にコメント解除
+      -# .special-offer-section
+      -#   %h2.section-title
+      -#     %i.icon.fas.fa-gift
+      -#     期間限定特別キャンペーン
+      -#   .campaign-card
+      -#     %h3 今登録で永年無料！
+      -#     %p 現在、サービス開始記念として、今登録していただいた方は
+      -#     %strong 永年無料
+      -#     %p でご利用いただけます。
+      -#     .campaign-features
+      -#       %ul
+      -#         %li 月額料金が永続的に無料
+      -#         %li すべての機能を制限なく利用
+      -#         %li 追加料金は一切発生しません
+      -#     .campaign-note
+      -#       %p.small ※ このキャンペーンは予告なく終了する場合があります
 
     .faq-section
       %h2.section-title よくある料金に関する質問
       .faq-items
+        -# TODO: 期間限定キャンペーン再開時にコメント解除
+        -# .faq-item
+        -#   %h4 無料期間中に解約したらどうなりますか？
+        -#   %p アカウントは停止されますが、掲載済みのイベント情報は引き続き閲覧可能です。
+        -# 「途中でプラン変更はできますか？」は廃止（決済ツールの都合でマイページからの変更不可のため）
         .faq-item
-          %h4 無料期間中に解約したらどうなりますか？
-          %p アカウントは停止されますが、掲載済みのイベント情報は引き続き閲覧可能です。
+          %h4 利用料金の支払い方法（クレジットカードなど）は何が使えますか？
+          %p 基本的にクレジットカード決済（VISA、MasterCard、JCB、American Express）と銀行口座からの自動引き落とし（口座振替）をご利用いただけます。
         .faq-item
-          %h4 途中で プラン変更はできますか？
-          %p はい、マイページからいつでもプラン変更が可能です。
+          %h4 解約はどのように行えますか？（マイページからすぐ手続きできるか、手続き手順など）
+          %p
+            決済ツールの兼ね合いにより、マイページからは解約手続きができません。
+            解約をご希望の場合は、ご登録のメールアドレスから
+            = mail_to SiteSetting.contact_email, SiteSetting.contact_email
+            宛に「解約希望」の旨とご登録のお名前・メールアドレスを記載のうえメールにて解約申請を行なってください。運営にて確認後、手続き完了のご連絡をいたします。
+        .faq-item
+          %h4 追加料金（イベント掲載ごとの手数料や、売上手数料など）は発生しますか？
+          %p いいえ、追加料金は一切発生しません。イベント掲載ごとの手数料や売上に応じた手数料はなく、各プランの月額料金のみでご利用いただけます。
         .faq-item
           %h4 返金はありますか？
           %p 月の途中での解約による返金は承っておりません。
 
     .cta-section
-      %h3 今すぐ期間限定無料で始めましょう
+      -# TODO: 期間限定キャンペーン再開時にコメント解除（下の見出しと差し替え）
+      -# %h3 今すぐ期間限定無料で始めましょう
+      %h3 今すぐ始めましょう
       .cta-buttons
         = link_to new_seller_registration_path, class: 'cta-button' do
           個人会員で始める

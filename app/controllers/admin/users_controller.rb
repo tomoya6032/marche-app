@@ -1,4 +1,18 @@
 class Admin::UsersController < Admin::BaseController
+  # 全イベント一覧のソート定義（ホワイトリスト）。
+  # value は Arel.sql で固定文字列のみを渡し、params を直接 order に渡さない。
+  # likes_count は EventLike の counter_cache カラム。
+  EVENT_SORT_OPTIONS = {
+    "created_desc"  => { label: "登録が新しい順", order: Arel.sql("events.created_at DESC, events.id DESC") },
+    "start_asc"     => { label: "開催日が近い順", order: Arel.sql("events.start_time ASC NULLS LAST, events.created_at DESC, events.id DESC") },
+    "start_desc"    => { label: "開催日が遠い順", order: Arel.sql("events.start_time DESC NULLS LAST, events.created_at DESC, events.id DESC") },
+    "featured_first" => { label: "注目ピックアップ順", order: Arel.sql("events.is_featured DESC, events.start_time ASC NULLS LAST, events.created_at DESC, events.id DESC") },
+    "likes_desc"    => { label: "いいね数が多い順", order: Arel.sql("events.likes_count DESC, events.start_time ASC NULLS LAST, events.created_at DESC, events.id DESC") }
+  }.freeze
+  DEFAULT_EVENT_SORT = "created_desc".freeze
+
+  helper_method :event_sort_options
+
   def index
     @sellers = Seller.order(created_at: :desc).page(params[:seller_page]).per(10)
     @hosts = Host.order(created_at: :desc).page(params[:host_page]).per(10)
@@ -7,6 +21,9 @@ class Admin::UsersController < Admin::BaseController
     @recent_sellers = @sellers
     @recent_hosts = @hosts
     @total_events = Event.count
+    # 全イベントの総閲覧数（event_views テーブルの全件数。ページネーション前の全体集計）
+    @total_views_count = EventView.count
+    @total_views_this_week = EventView.recent_week.count
     # @recent_events = Event.includes(:seller, :host).order(created_at: :desc).limit(5) # セラーとホストを含めて取得
     @total_notices = Notice.count
     @recent_notices = Notice.order(published_at: :desc).limit(10)
@@ -18,9 +35,10 @@ class Admin::UsersController < Admin::BaseController
     # ★★★ ここを修正：全てのイベントをページネーション付きで取得する ★★★
     # 変数名を @all_events のように変更し、kaminariを適用
     # パフォーマンス向上: 必要なカラムのみ選択し、関連 (seller, host) を eager-load する
+    @event_sort = EVENT_SORT_OPTIONS.key?(params[:event_sort]) ? params[:event_sort] : DEFAULT_EVENT_SORT
     @all_events = Event.select(:id, :title, :start_time, :venue, :likes_count, :seller_id, :host_id, :is_featured, :created_at)
                .includes(:seller, :host)
-               .order(created_at: :desc)
+               .order(EVENT_SORT_OPTIONS.fetch(@event_sort)[:order])
                .page(params[:event_page]).per(10) # 例えば10件表示
 
 
@@ -105,6 +123,11 @@ class Admin::UsersController < Admin::BaseController
 
 
   private
+
+  # セレクトボックス用 [[label, value], ...]
+  def event_sort_options
+    EVENT_SORT_OPTIONS.map { |value, opt| [ opt[:label], value ] }
+  end
 
   def user_params
     params.require(:user).permit(:name, :email, :address, :phone_number, :website)

@@ -88,17 +88,22 @@ Rails.application.configure do
   # 設定すると *_url ヘルパーがリクエストのホストより優先して使うため、
   # ダミー値（example.com）が SNS シェア URL や canonical に混入してしまう。
   app_host = ENV["APP_HOST"].presence
-  config.action_mailer.default_url_options = { host: app_host || "example.com", protocol: "https" }
+  config.action_mailer.default_url_options = { host: app_host || "marche-lab.com", protocol: "https" }
   config.action_controller.default_url_options = { host: app_host, protocol: "https" } if app_host
 
-  # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
-  # config.action_mailer.smtp_settings = {
-  #   user_name: Rails.application.credentials.dig(:smtp, :user_name),
-  #   password: Rails.application.credentials.dig(:smtp, :password),
-  #   address: "smtp.example.com",
-  #   port: 587,
-  #   authentication: :plain
-  # }
+  # Gmail SMTP でメール送信（GMAIL_ADDRESS / GMAIL_APP_PASSWORD は Heroku の環境変数で設定）
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.perform_deliveries = true
+  config.action_mailer.raise_delivery_errors = true
+  config.action_mailer.smtp_settings = {
+    address: "smtp.gmail.com",
+    port: 587,
+    domain: "gmail.com",
+    user_name: ENV["GMAIL_ADDRESS"],
+    password: ENV["GMAIL_APP_PASSWORD"],
+    authentication: "plain",
+    enable_starttls_auto: true
+  }
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).

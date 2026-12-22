@@ -1,0 +1,53 @@
+- content_for :title do
+  = "#{t("pre_registrations.account_types.#{@account_type}")}アカウント 新規登録（メールアドレス入力） | つながるマルシェ"
+
+= render 'header/header'
+
+.sign-up-page
+  .sign-up-container
+    .sign-up-header
+      - if @account_type == 'host'
+        %h2.sign-up-title さあ、ショップアカウントを作成して楽しい<br>イベントを始めよう！
+        %p.sign-up-subtitle 充実した機能で、もっとあなたの魅力を届けませんか？
+      - else
+        %h2.sign-up-title さあ、あなたのマルシェを<br>始めよう！
+        %p.sign-up-subtitle 個人ショップアカウントを作成して、地域のイベントやショップを紹介しましょう。
+      %p.sign-up-subtitle
+        まずはメールアドレスをご登録ください。
+        %br
+        本登録用のURLをメールでお送りします。
+
+    .sign-up-form-wrapper
+      = form_with(model: @pre_registration, url: pre_registrations_path, html: { class: 'sign-up-form' }) do |f|
+        - if @pre_registration.errors.any?
+          #error_explanation.alert.alert-danger
+            %ul
+              - @pre_registration.errors.full_messages.each do |message|
+                %li= message
+
+        = f.hidden_field :account_type, value: @account_type
+
+        .form-group
+          = f.label :email, 'メールアドレス'
+          = f.email_field :email, autofocus: true, autocomplete: 'email', required: true, class: 'form-control', placeholder: 'your@example.com'
+          %p.form-text メールアドレスはログインIDとして使用します。
+
+        .form-actions
+          = f.submit '登録用URLをメールで受け取る', class: 'btn btn-primary btn-block'
+
+    .sign-up-footer
+      .other-links
+        %p 既にアカウントをお持ちですか？
+        = link_to (@account_type == 'host' ? new_host_session_path : new_seller_session_path), class: 'btn btn-secondary' do
+          %span.link_inner
+            %h3 ログインはこちら
+
+      .terms-and-privacy
+        %p
+          アカウントを作成することで、
+          = link_to '利用規約', terms_path, class: 'link-underline'
+          および
+          = link_to 'プライバシーポリシー', privacy_path, class: 'link-underline'
+          に同意したものとみなされます。
+
+= render 'footer/footer'

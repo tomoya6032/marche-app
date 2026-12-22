@@ -94,8 +94,8 @@
                   = link_to event.title, event_path(event), class: "event-title-link"
                   %p.event-prefecture
                     📍 開催地：
-                    - if event.prefecture.present?
-                      = event.prefecture
+                    - if (event_prefecture = event.display_prefecture).present?
+                      = event_prefecture
                     - else
                       未定
                   %p.event-date

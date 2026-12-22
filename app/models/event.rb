@@ -68,6 +68,16 @@ class Event < ApplicationRecord
     end
   end
 
+  # 開催都道府県を返す。
+  # 登録フォームでは都道府県を venue に保存しているため、
+  # prefecture → venue（都道府県名のもの）→ address の先頭に含まれる都道府県名 の順で解決する。
+  def display_prefecture
+    return prefecture if prefecture.present?
+    return venue if venue.present? && PREFECTURES.include?(venue)
+
+    PREFECTURES.find { |name| address.to_s.strip.start_with?(name) }
+  end
+
   # 直近1週間で閲覧数の多いイベントを取得（画像のみpreload）
   scope :popular_this_week, ->(limit = 3) {
     joins(:event_views)

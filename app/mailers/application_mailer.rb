@@ -1,4 +1,4 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: "from@example.com"
+  default from: ENV.fetch("GMAIL_ADDRESS", "mimamorilab@gmail.com")
   layout "mailer"
 end

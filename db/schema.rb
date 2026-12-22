@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_11_04_000001) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_18_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -215,6 +215,18 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_04_000001) do
     t.datetime "published_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "pre_registrations", force: :cascade do |t|
+    t.string "email", null: false
+    t.string "account_type", null: false
+    t.string "token", null: false
+    t.datetime "expires_at", null: false
+    t.datetime "used_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email", "account_type"], name: "index_pre_registrations_on_email_and_account_type"
+    t.index ["token"], name: "index_pre_registrations_on_token", unique: true
   end
 
   create_table "regions", force: :cascade do |t|
