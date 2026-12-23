@@ -1,9 +1,11 @@
 // app/javascript/application.js
 
-// 純粋なJavaScriptで動作（jQuery, Turbo, Slick不使用）
-// event_likes と hosts_event_slider は個別にページで読み込む
+import { Application } from "@hotwired/stimulus";
+import AutoSliderController from "controllers/auto_slider_controller";
 
-// 純粋なJavaScriptでメニュー切り替え機能
+const application = Application.start();
+application.register("auto-slider", AutoSliderController);
+
 function initializeMenuToggle() {
   const menuToggle = document.querySelector(".menu-toggle");
   const spnav = document.querySelector(".spnav");

@@ -1,4 +1,6 @@
 class EventsController < ApplicationController
+  RELATED_EVENTS_LIMIT = 5
+
   before_action :authenticate_seller!, only: [ :new, :create, :edit, :update, :destroy ]
   before_action :set_event, only: [ :show, :edit, :update, :destroy ]
   before_action :set_prefectures, only: [ :index, :new, :edit, :create ]
@@ -58,7 +60,8 @@ class EventsController < ApplicationController
 
   def show
     @breadcrumbs = [{name: "ホーム", path: root_path}, {name: "イベント一覧", path: events_path}, {name: @event.title, path: event_path(@event)}]
-    
+    @related_events = build_related_events
+
     # 閲覧数を記録（同じIPアドレスからは1日1回のみ）
     EventView.record_view!(@event, request.remote_ip)
 
@@ -253,6 +256,48 @@ class EventsController < ApplicationController
 
   def set_event
     @event = Event.includes(:host, :seller, images_attachments: :blob).find(params[:id])
+  end
+
+  def build_related_events
+    candidates = Event.where("events.start_time >= ?", Time.current)
+                      .where.not(id: @event.id)
+                      .includes(:host, :seller, images_attachments: :blob)
+
+    exhibitor_clauses = []
+    exhibitor_values = {}
+    if @event.seller_id.present?
+      exhibitor_clauses << "events.seller_id = :seller_id"
+      exhibitor_values[:seller_id] = @event.seller_id
+    end
+    if @event.host_id.present?
+      exhibitor_clauses << "events.host_id = :host_id"
+      exhibitor_values[:host_id] = @event.host_id
+    end
+
+    same_exhibitor_events =
+      if exhibitor_clauses.any?
+        candidates.where(exhibitor_clauses.join(" OR "), exhibitor_values)
+                  .order(start_time: :asc, id: :asc)
+                  .limit(RELATED_EVENTS_LIMIT)
+                  .to_a
+      else
+        []
+      end
+
+    remaining = RELATED_EVENTS_LIMIT - same_exhibitor_events.size
+    prefecture = @event.display_prefecture
+    return same_exhibitor_events if remaining.zero? || prefecture.blank?
+
+    prefecture_events = candidates.where(
+      "events.prefecture = :prefecture OR events.venue = :prefecture OR LTRIM(events.address) LIKE :address_prefix",
+      prefecture: prefecture,
+      address_prefix: "#{Event.sanitize_sql_like(prefecture)}%"
+    )
+    if same_exhibitor_events.any?
+      prefecture_events = prefecture_events.where.not(id: same_exhibitor_events.map(&:id))
+    end
+
+    same_exhibitor_events + prefecture_events.order(start_time: :asc, id: :asc).limit(remaining).to_a
   end
 
 

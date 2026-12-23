@@ -1698,6 +1698,106 @@ nav ul li a {
   }
 }
 
+.related-events {
+  width: min(1100px, 92%);
+  margin: 40px auto 28px;
+}
+
+.related-events__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+}
+
+.related-events__controls {
+  display: flex;
+  gap: 8px;
+}
+
+.related-events__arrow {
+  padding: 8px 12px;
+  border: 1px solid #d6c8b8;
+  border-radius: 6px;
+  background: #fff8f0;
+  color: $text-dark;
+  cursor: pointer;
+
+  &:hover {
+    background: #f2e5d7;
+  }
+}
+
+.related-events__viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-x;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.related-events__track {
+  display: flex;
+  gap: 16px;
+}
+
+.related-event-slide {
+  flex: 0 0 calc((100% - 32px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+
+  .event-card {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+
+  .event-card-content {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .event-no-image {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .related-events {
+    width: 94%;
+  }
+
+  .related-events__header {
+    h2 {
+      font-size: 1.2rem;
+    }
+  }
+
+  .related-events__track {
+    gap: 10px;
+  }
+
+  .related-event-slide {
+    flex-basis: calc((100% - 10px) / 2);
+
+    .index-event-image img,
+    .event-no-image {
+      height: 130px;
+    }
+  }
+}
+
 .event-form {
   background-color: #fff8f0; /* 薄いベージュ */
   padding: 20px;
@@ -1975,6 +2075,21 @@ table.account-comparison {
     background-color: #f8f8f8;
     font-weight: bold;
   }
+}
+
+table.account-comparison .recruitment-monthly-price {
+  display: block;
+  color: #1f2937;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+table.account-comparison .recruitment-price-tax {
+  display: block;
+  margin-top: 2px;
+  color: #5b6470;
+  font-size: 0.85rem;
 }
 
 
@@ -2743,24 +2858,27 @@ table.account-comparison {
 
     .recruitment-btn-containaer {
       display: flex;
-      // flex-direction: column; /* 縦並びに変更 */
+      flex-direction: column;
       align-items: center; /* 中央揃え */
-
+      box-sizing: border-box;
+      padding: 0 16px;
       margin-top: 20px; /* 上部の余白 */
       .btn-recruitment {
-        margin: 10px; /* ボタン間の余白を追加 */
-        width: 80%; /* ボタンを画面幅に合わせる */
+        box-sizing: border-box;
+        margin: 6px 0;
+        width: min(100%, 320px);
         padding: 6px; /* パディングを調整 */
         font-size: 14px; /* フォントサイズを調整 */
         text-align: center; /* テキストを中央揃え */
       }
     }
     .recruitment-content {
+      box-sizing: border-box;
       width: 90%; /* コンテンツの幅を調整 */
       margin: auto; /* 中央揃え */
       color: $text-dark;
       text-align: left; /* テキストを左揃え */
-      padding: 20px; /* パディングを追加 */
+      padding: 20px 12px; /* パディングを追加 */
       h2 {
         font-size: 22px; /* 見出しのフォントサイズを調整 */
         margin-top: 40px;
@@ -2778,7 +2896,9 @@ table.account-comparison {
 
     .account-comparison {
       font-size: 14px;
-     
+      .recruitment-monthly-price {
+        font-size: 1rem;
+      }
     }
 
 

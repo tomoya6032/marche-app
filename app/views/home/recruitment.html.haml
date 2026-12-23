@@ -7,13 +7,9 @@
 
   .recruitment-btn-containaer
     = link_to new_seller_registration_path, class: 'btn-recruitment' do
-      個人出店
-      %br
-      ＼新規会員登録／
+      個人会員で始める
     = link_to new_host_registration_path, class: 'btn-recruitment' do
-      ショップ出店
-      %br
-      ＼新規会員登録／
+      ショップ会員で始める
 
   .recruitment-content
     %h2 つながるマルシェとは？
@@ -43,13 +39,11 @@
         %tr
           %td 金額
           %td
-            %span{ style: "text-decoration: line-through;" } 480円（税込）
-            %br
-            %span{ style: "color: red; font-weight: bold;" } 期間限定無料！  
+            %strong.recruitment-monthly-price 月額480円
+            %span.recruitment-price-tax （税込）
           %td
-            %span{ style: "text-decoration: line-through;" } 880円（税込）
-            %br
-            %span{ style: "color: red; font-weight: bold;" } 期間限定無料！   
+            %strong.recruitment-monthly-price 月額880円
+            %span.recruitment-price-tax （税込）
         %tr
           %td サイトの機能
           %td ◯
@@ -77,21 +71,13 @@
 
     %h2 ②会員登録の流れ
     %p 1. まずは、個人会員またはショップ会員のいずれかを選択し、会員登録を行います。
-    %p 2. 登録後、3週間は各会員区分の機能が無料で利用いただけます。
-    %p 3. 機能やデザインに満足いただけた場合は、継続決済申請をしてください。
-    %p 4. 継続される場合
+    %p 2. ご利用には、会員区分に応じた月額料金がかかります。
+    %p 3. 継続決済申請はマイページから行うことができます。
     %ul
-      %li
-        個人会員の場合、
-        %span{ style: "text-decoration: line-through;" } 月額480円（税込）
-        %span{ style: "color: red; font-weight: bold;" } 期間限定無料！
-      %li
-        ショップ会員の場合、
-        %span{ style: "text-decoration: line-through;" } 月額880円（税込）
-        %span{ style: "color: red; font-weight: bold;" } 期間限定無料！
-      %li 継続決済申請は、マイページから行うことができます。
-      %li 登録から3週間以内に決済プラットフォームへの登録をお願いします。つながるマルシェでは会費ペイのフォームを利用しますので、つながるマルシェ自体には決済情報が保存されません。
-    %p 4. 継続されない場合
+      %li 個人会員：月額480円（税込）
+      %li ショップ会員：月額880円（税込）
+      %li 決済は会費ペイのフォームを利用します。つながるマルシェ自体に決済情報は保存されません。
+    %p 4. 決済が行われない場合
     %ul
       %li アカウントの機能が停止されます。
       %li 公開されたイベントは引き続き閲覧可能ですが、イベントの新規掲載や編集ができなくなります。
@@ -103,13 +89,9 @@
 
   .recruitment-btn-containaer
     = link_to new_seller_registration_path, class: 'btn-recruitment' do
-      個人出店
-      %br
-      ＼新規会員登録／
+      個人会員で始める
     = link_to new_host_registration_path, class: 'btn-recruitment' do
-      ショップ出店
-      %br
-      ＼新規会員登録／
+      ショップ会員で始める
 
 
   .recruitment-content
@@ -132,12 +114,8 @@
 
   .recruitment-btn-containaer
     = link_to new_seller_registration_path, class: 'btn-recruitment' do
-      個人出店
-      %br
-      ＼新規会員登録／
+      個人会員で始める
     = link_to new_host_registration_path, class: 'btn-recruitment' do
-      ショップ出店
-      %br
-      ＼新規会員登録／
+      ショップ会員で始める
 
 = render 'footer/footer' # フッターのパーシャルを呼び出す

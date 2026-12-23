@@ -231,4 +231,4 @@
 
   -# ★★★ イベント一覧のページネーションをここに配置し、@all_events に変更 ★★★
 %nav.pagination
-  = paginate @all_events, param_name: :event_page, params: { event_sort: @event_sort }
+  = paginate @all_events, param_name: :event_page, params: request.query_parameters.except("event_page").merge("event_sort" => @event_sort)

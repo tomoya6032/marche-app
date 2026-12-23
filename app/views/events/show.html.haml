@@ -199,6 +199,19 @@
       = link_to '編集', edit_event_path(@event), class: 'operation-button edit-button'
       = button_to '削除', event_path(@event), method: :delete, data: { confirm: '本当に削除してもよろしいですか？' }, class: 'button-delete'
 
+- if @related_events.present?
+  %section.related-events{ role: "region", aria: { label: "関連するおすすめイベント" }, data: { controller: "auto-slider", auto_slider_interval_value: 3500, action: "mouseenter->auto-slider#pause mouseleave->auto-slider#resume touchstart->auto-slider#pause touchend->auto-slider#resume touchcancel->auto-slider#resume resize@window->auto-slider#handleResize" } }
+    .related-events__header
+      %h2 関連するおすすめイベント
+      .related-events__controls
+        %button.related-events__arrow{ type: "button", aria: { label: "前のイベント" }, data: { action: "auto-slider#previous" } } 前へ
+        %button.related-events__arrow{ type: "button", aria: { label: "次のイベント" }, data: { action: "auto-slider#next" } } 次へ
+    .related-events__viewport{ data: { auto_slider_target: "viewport" } }
+      .related-events__track{ data: { auto_slider_target: "track" } }
+        - @related_events.each do |related_event|
+          .related-event-slide{ data: { auto_slider_target: "slide" } }
+            = render "event_card", event: related_event
+
 = link_to 'イベント一覧へ戻る', events_path, class: 'operation-button event-back-button'
 
 = render 'footer/footer'

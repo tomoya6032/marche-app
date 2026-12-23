@@ -7,7 +7,8 @@ class Admin::UsersController < Admin::BaseController
     "start_asc"     => { label: "開催日が近い順", order: Arel.sql("events.start_time ASC NULLS LAST, events.created_at DESC, events.id DESC") },
     "start_desc"    => { label: "開催日が遠い順", order: Arel.sql("events.start_time DESC NULLS LAST, events.created_at DESC, events.id DESC") },
     "featured_first" => { label: "注目ピックアップ順", order: Arel.sql("events.is_featured DESC, events.start_time ASC NULLS LAST, events.created_at DESC, events.id DESC") },
-    "likes_desc"    => { label: "いいね数が多い順", order: Arel.sql("events.likes_count DESC, events.start_time ASC NULLS LAST, events.created_at DESC, events.id DESC") }
+    "likes_desc"    => { label: "いいね数が多い順", order: Arel.sql("events.likes_count DESC, events.start_time ASC NULLS LAST, events.created_at DESC, events.id DESC") },
+    "likes_asc"     => { label: "いいね数が少ない順", order: Arel.sql("events.likes_count ASC, events.start_time ASC NULLS LAST, events.created_at DESC, events.id DESC") }
   }.freeze
   DEFAULT_EVENT_SORT = "created_desc".freeze
 
