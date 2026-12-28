@@ -23,8 +23,8 @@
             -# %td= host.email.presence || 'メールアドレス未設定'
             %td= host.address.presence || '住所未設定'
             %td
-              - if host.events.present?
-                = link_to host.events.order(start_time: :asc).first.title, event_path(host.events.order(start_time: :asc).first)
+              - if (event = @host_first_events[host.id])
+                = link_to event.title, event_path(event)
               - else
                 %span イベントなし
   - else
@@ -48,8 +48,8 @@
             -# %td= seller.email.presence || 'メールアドレス未設定'
             %td= seller.address.presence || '住所未設定'
             %td
-              - if seller.events.present?
-                = link_to seller.events.order(start_time: :asc).first.title, event_path(seller.events.order(start_time: :asc).first)
+              - if (event = @seller_first_events[seller.id])
+                = link_to event.title, event_path(event)
               - else
                 %span イベントなし
   - else

@@ -27,8 +27,7 @@
               = link_to host.display_name, public_host_profile_path(host.to_param)
             %td= host.address.presence || '住所未設定'
             %td
-              - if host.events.present?
-                - recent_event = host.events.order(start_time: :asc).first
+              - if (recent_event = @host_first_events[host.id])
                 = link_to recent_event.title, event_path(recent_event)
               - else
                 %span イベントなし

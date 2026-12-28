@@ -5,29 +5,41 @@ export default class extends Controller {
   static values = { interval: { type: Number, default: 3500 } };
 
   connect() {
-    this.paused = false;
+    this.hovering = false;
+    this.touching = false;
     this.start();
   }
 
   disconnect() {
-    this.paused = true;
     this.stop();
   }
 
-  pause() {
-    this.paused = true;
+  pointerEnter(event) {
+    if (event.pointerType !== "mouse") return;
+    this.hovering = true;
     this.stop();
   }
 
-  resume() {
-    this.paused = false;
+  pointerLeave(event) {
+    if (event.pointerType !== "mouse") return;
+    this.hovering = false;
+    this.start();
+  }
+
+  touchStart() {
+    this.touching = true;
+    this.stop();
+  }
+
+  touchEnd(event) {
+    this.touching = event.touches.length > 0;
     this.start();
   }
 
   handleResize() {
     if (!this.hasScrollableContent) {
       this.stop();
-    } else if (!this.paused) {
+    } else {
       this.start();
     }
   }
@@ -58,7 +70,7 @@ export default class extends Controller {
   }
 
   start() {
-    if (this.timer || this.paused || this.prefersReducedMotion || !this.hasScrollableContent) return;
+    if (this.timer || this.hovering || this.touching || this.prefersReducedMotion || !this.hasScrollableContent) return;
 
     this.timer = window.setInterval(() => this.next(), this.intervalValue);
   }

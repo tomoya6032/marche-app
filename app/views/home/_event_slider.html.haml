@@ -1,0 +1,15 @@
+- if events.present?
+  - event_count = events.size
+  - animated = event_count >= 3
+  .pickup-slider{ class: ("pickup-slider--animated" if animated), style: "--pickup-max-width: #{event_count * 236 - 16}px; --pickup-duration: #{event_count * seconds_per_event}s; --pickup-count: #{event_count};" }
+    .pickup-slider__viewport
+      .pickup-slider__track
+        .pickup-slider__group
+          - events.each do |event|
+            = render "home/event_slider_card", event: event, duplicate: false, link_no_image: link_no_image
+        - if animated
+          .pickup-slider__group{ "aria-hidden": "true" }
+            - events.each do |event|
+              = render "home/event_slider_card", event: event, duplicate: true, link_no_image: link_no_image
+- else
+  %p= empty_message

@@ -13,12 +13,12 @@ class HostsController < ApplicationController
   def index
     @breadcrumbs = [{name: "ホーム", path: root_path}, {name: "ショップ出店一覧", path: hosts_path}]
     # ホストの一覧ページ（誰でも見れる）
-    # N+1対策: top_image, images, eventsを事前読み込み
+    # N+1対策: top_image, imagesを事前読み込み
     @hosts = Host.visible_in_list
                  .with_attached_top_image
                  .with_attached_images
-                 .includes(:events)
                  .order(name: :asc)
+    @host_first_events = Event.first_by_exhibitor(:host, @hosts.map(&:id))
     # ここでは、@host = current_host のような行は不要です。
     # ログイン中のホストのコメントやイベントは、このページでは表示しません。
   end

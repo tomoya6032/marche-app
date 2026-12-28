@@ -47,6 +47,14 @@ class Event < ApplicationRecord
   scope :chronological, -> { order(start_time: :asc) }
   scope :upcoming, -> { where("start_time >= ?", Time.zone.now).chronological }
 
+  def self.first_by_exhibitor(type, ids)
+    column = { seller: :seller_id, host: :host_id }.fetch(type)
+    where(column => ids)
+      .select(Arel.sql("DISTINCT ON (events.#{column}) events.id, events.title, events.#{column}"))
+      .order(Arel.sql("events.#{column} ASC, events.start_time ASC, events.id ASC"))
+      .index_by { |event| event.public_send(column) }
+  end
+
   def self.prefecture_counts
     prefecture_counts = where.not(prefecture: [nil, ""]).group(:prefecture).count
     venue_counts = where.not(venue: [nil, ""]).group(:venue).count
@@ -65,6 +73,12 @@ class Event < ApplicationRecord
         count: counts.fetch(prefecture, 0),
         active: counts.key?(prefecture)
       }
+    end
+  end
+
+  def self.cached_prefecture_summary
+    Rails.cache.fetch("events/prefecture_summary/v1", expires_in: 1.minute) do
+      prefecture_summary
     end
   end
 

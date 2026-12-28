@@ -21,12 +21,13 @@ class Admin::UsersController < Admin::BaseController
     @total_hosts = Host.count
     @recent_sellers = @sellers
     @recent_hosts = @hosts
+    @seller_last_active_times = account_last_active_times(@sellers, :seller_id)
+    @host_last_active_times = account_last_active_times(@hosts, :host_id)
     @total_events = Event.count
     # 全イベントの総閲覧数（event_views テーブルの全件数。ページネーション前の全体集計）
     @total_views_count = EventView.count
     @total_views_this_week = EventView.recent_week.count
     # @recent_events = Event.includes(:seller, :host).order(created_at: :desc).limit(5) # セラーとホストを含めて取得
-    @total_notices = Notice.count
     @recent_notices = Notice.order(published_at: :desc).limit(10)
     @notices = Notice.order(published_at: :desc).limit(10) # 最新5件のお知らせを取得
     @faqs = Faq.all
@@ -124,6 +125,16 @@ class Admin::UsersController < Admin::BaseController
 
 
   private
+
+  def account_last_active_times(accounts, column)
+    ids = accounts.map(&:id)
+    event_updates = Event.where(column => ids).group(column).maximum(:updated_at)
+    comment_updates = Comment.where(column => ids).group(column).maximum(:updated_at)
+
+    accounts.to_h do |account|
+      [account.id, [account.last_sign_in_at, event_updates[account.id], comment_updates[account.id], account.updated_at, account.created_at].compact.max]
+    end
+  end
 
   # セレクトボックス用 [[label, value], ...]
   def event_sort_options

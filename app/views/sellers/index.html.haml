@@ -145,8 +145,7 @@
                 = link_to seller.display_name, seller_path(seller)
               %td= seller.address.presence || '住所未設定'
               %td
-                - if seller.events.present?
-                  - recent_event = seller.events.order(start_time: :asc).first
+                - if (recent_event = @seller_first_events[seller.id])
                   = link_to recent_event.title, event_path(recent_event)
                 - else
                   %span イベントなし

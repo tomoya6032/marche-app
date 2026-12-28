@@ -3,8 +3,10 @@ class FacilitiesController < ApplicationController
     @breadcrumbs = [{name: "ホーム", path: root_path}, {name: "出店一覧", path: facilities_path}]
     @facilities = Facility.all
     # 管理画面で一覧除外されたアカウントは公開一覧に出さない
-    @hosts = Host.visible_in_list.includes(:events).order(name: :asc)
-    @sellers = Seller.visible_in_list.includes(:events).order(name: :asc)
+    @hosts = Host.visible_in_list.order(name: :asc)
+    @sellers = Seller.visible_in_list.order(name: :asc)
+    @host_first_events = Event.first_by_exhibitor(:host, @hosts.map(&:id))
+    @seller_first_events = Event.first_by_exhibitor(:seller, @sellers.map(&:id))
   end
 
   def show

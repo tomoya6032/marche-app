@@ -34,9 +34,9 @@ class EventsController < ApplicationController
     # ★★★ 並び替え処理の修正：新しいソートオプションを追加 ★★★
     case params[:sort]
     when "start_time_asc"
-      @events = @events.order(Arel.sql("DATE(start_time) ASC, start_time ASC"))
+      @events = @events.order(start_time: :asc)
     when "start_time_desc"
-      @events = @events.order(Arel.sql("DATE(start_time) DESC, start_time DESC"))
+      @events = @events.order(start_time: :desc)
     when "upcoming_first" # ★修正：未開催かつ開催日が近い順
       now = Time.zone.now
       # 1. 未開催のイベントのみ取得
@@ -289,8 +289,18 @@ class EventsController < ApplicationController
     return same_exhibitor_events if remaining.zero? || prefecture.blank?
 
     prefecture_events = candidates.where(
-      "events.prefecture = :prefecture OR events.venue = :prefecture OR LTRIM(events.address) LIKE :address_prefix",
+      <<~SQL.squish,
+        events.prefecture = :prefecture OR (
+          (events.prefecture IS NULL OR TRIM(events.prefecture) = '') AND (
+            events.venue = :prefecture OR (
+              (events.venue IS NULL OR events.venue NOT IN (:prefectures)) AND
+              LTRIM(events.address) LIKE :address_prefix
+            )
+          )
+        )
+      SQL
       prefecture: prefecture,
+      prefectures: Event::PREFECTURES,
       address_prefix: "#{Event.sanitize_sql_like(prefecture)}%"
     )
     if same_exhibitor_events.any?

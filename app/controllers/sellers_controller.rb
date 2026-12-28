@@ -13,7 +13,7 @@ class SellersController < ApplicationController
       # ログインしていない場合は全個人ショップの一覧を表示
       @sellers = Seller.visible_in_list
                        .with_attached_images
-                       .includes(:events)
+      @seller_first_events = Event.first_by_exhibitor(:seller, @sellers.map(&:id))
     end
   end
 

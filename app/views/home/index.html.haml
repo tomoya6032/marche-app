@@ -31,29 +31,7 @@
   .pickup-contaner
     %h2 注目イベントピックアップ
   .pickup-top
-    .pickup-slider
-      - if @featured_events.present?
-        - @featured_events.each do |event|
-          .event-item
-            - if event.images.attached? && event.images.any?
-              = link_to event_path(event) do
-                = image_tag rails_storage_proxy_path(event.images.first), alt: event.title, class: "event-image"
-            - else
-              = link_to event_path(event) do
-                .event-no-image
-                  = image_tag "no_image_square.jpg", alt: "no image", class: "event-no-image"
-            %h3
-              = link_to event.title, event_path(event)
-            %p 開催日
-            - if event.start_time.present?
-              = event.start_time.strftime("%Y/%m/%d")
-            - else
-              未定
-            %p 詳細
-            = truncate(event.description, length: 50)
-      - else
-        %p 注目イベントは現在ありません。
-
+    = render "home/event_slider", events: @featured_events, empty_message: "注目イベントは現在ありません。", seconds_per_event: 6, link_no_image: true
     = paginate @featured_events
 
   .news-section
@@ -115,27 +93,8 @@
 
   .section.events
     %h2 近日開催のイベント
-    .event-list
-      - if @recent_events.present?
-        - @recent_events.each do |event|
-          .event-item
-            - if event.images.attached? && event.images.any?
-              = link_to event_path(event) do
-                = image_tag rails_storage_proxy_path(event.images.first), alt: event.title, class: "event-image"
-            - else
-              .event-no-image
-                = image_tag "no_image_square.jpg", alt: "no image", class: "event-no-image"
-            %h3
-              = link_to event.title, event_path(event)
-            %p 開催日
-            - if event.start_time.present?
-              = event.start_time.strftime("%Y/%m/%d")
-            - else
-              未定
-            %p 詳細
-            = truncate(event.description, length: 50)
-      - else
-        %p 近日開催のイベントはありません。
+    .upcoming-slider
+      = render "home/event_slider", events: @recent_events, empty_message: "近日開催のイベントはありません。", seconds_per_event: 8, link_no_image: false
 
   .section.recruitment
     %h2 出店者募集!! 

@@ -200,7 +200,7 @@
       = button_to '削除', event_path(@event), method: :delete, data: { confirm: '本当に削除してもよろしいですか？' }, class: 'button-delete'
 
 - if @related_events.present?
-  %section.related-events{ role: "region", aria: { label: "関連するおすすめイベント" }, data: { controller: "auto-slider", auto_slider_interval_value: 3500, action: "mouseenter->auto-slider#pause mouseleave->auto-slider#resume touchstart->auto-slider#pause touchend->auto-slider#resume touchcancel->auto-slider#resume resize@window->auto-slider#handleResize" } }
+  %section.related-events{ role: "region", aria: { label: "関連するおすすめイベント" }, data: { controller: "auto-slider", auto_slider_interval_value: 3500, action: "pointerenter->auto-slider#pointerEnter pointerleave->auto-slider#pointerLeave touchstart->auto-slider#touchStart touchend->auto-slider#touchEnd touchcancel->auto-slider#touchEnd resize@window->auto-slider#handleResize" } }
     .related-events__header
       %h2 関連するおすすめイベント
       .related-events__controls

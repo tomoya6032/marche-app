@@ -87,7 +87,8 @@
             %td= seller.created_at.strftime('%Y/%m/%d') if seller.created_at
             %td= (seller.created_at + 21.days).strftime('%Y/%m/%d') if seller.created_at
             %td
-              %span{ class: admin_last_login_class(seller) }= admin_last_login_label(seller)
+              - last_active_at = @seller_last_active_times[seller.id]
+              %span{ class: admin_last_login_class(last_active_at) }= admin_last_login_label(last_active_at)
             %td
               = form_with url: toggle_display_in_list_admin_seller_path(seller), method: :patch, local: true do |f|
                 - if seller.display_in_list
@@ -131,7 +132,8 @@
             %td= host.created_at.strftime('%Y/%m/%d') if host.created_at
             %td= (host.created_at + 21.days).strftime('%Y/%m/%d') if host.created_at
             %td
-              %span{ class: admin_last_login_class(host) }= admin_last_login_label(host)
+              - last_active_at = @host_last_active_times[host.id]
+              %span{ class: admin_last_login_class(last_active_at) }= admin_last_login_label(last_active_at)
             %td
               = form_with url: toggle_display_in_list_admin_host_path(host), method: :patch, local: true do |f|
                 - if host.display_in_list
