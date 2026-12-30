@@ -46,7 +46,7 @@ class PickupSliderTest < Minitest::Test
   def test_both_sliders_render_accessible_duplicates_and_use_different_speeds
     [3, 5].each do |count|
       page = render_page(count, count)
-      { ".pickup-top" => 6, ".upcoming-slider" => 8 }.each do |section, seconds|
+      { ".pickup-top" => 12, ".upcoming-slider" => 16 }.each do |section, seconds|
         slider = page.at_css("#{section} .pickup-slider--animated")
         refute_nil slider
         assert_includes slider["style"], "--pickup-count: #{count};"

@@ -31,7 +31,7 @@
   .pickup-contaner
     %h2 注目イベントピックアップ
   .pickup-top
-    = render "home/event_slider", events: @featured_events, empty_message: "注目イベントは現在ありません。", seconds_per_event: 6, link_no_image: true
+    = render "home/event_slider", events: @featured_events, empty_message: "注目イベントは現在ありません。", seconds_per_event: 12, link_no_image: true
     = paginate @featured_events
 
   .news-section
@@ -94,7 +94,7 @@
   .section.events
     %h2 近日開催のイベント
     .upcoming-slider
-      = render "home/event_slider", events: @recent_events, empty_message: "近日開催のイベントはありません。", seconds_per_event: 8, link_no_image: false
+      = render "home/event_slider", events: @recent_events, empty_message: "近日開催のイベントはありません。", seconds_per_event: 16, link_no_image: false
 
   .section.recruitment
     %h2 出店者募集!! 

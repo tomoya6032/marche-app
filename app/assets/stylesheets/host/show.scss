@@ -272,8 +272,18 @@ a {
         img {
           display: block;
           width: 100%;
-          height: auto;
+          height: 256px;
+          object-fit: cover;
+          object-position: center;
           box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+          @media (min-width: 640px) {
+            height: 320px;
+          }
+
+          @media (min-width: 768px) {
+            height: 500px;
+          }
         }
       }
     }
